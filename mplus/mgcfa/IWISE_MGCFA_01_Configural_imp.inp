@@ -1,0 +1,1404 @@
+! ----------------------------------------------------------------------------
+! Replication code (Mplus) for: "Validation of the Individual Water Insecurity
+! Experiences Scale in 76 countries to assess prevalence and disparities"
+! (Miller, Bose, Frongillo, & Young; not yet published).
+! See README.md at the repository root.
+!
+! Model : MGCFA step 1 of 3 - configural invariance (loadings and thresholds free).
+! Sample: item-imputed primary sample.
+! Data  : iwise_imp_71.dat, written by Section 12 of stata/iwise_validation_master.do.
+!         Run this .inp from the folder containing the .dat file, or edit the
+!         DATA path below.
+! Order : run 01_Configural, then 02_Metric, then 03_Scalar, all in the
+!         same folder. Each later step reads the DIFFTEST derivatives
+!         file saved by the step before it.
+! ----------------------------------------------------------------------------
+
+TITLE:  IWISE 71-Country MGCFA - Configural Model (item-imputed sample; primary)
+        (Loadings and thresholds free across groups)
+
+DATA:     FILE IS "iwise_imp_71.dat";
+
+VARIABLE:
+  NAMES ARE
+    country weight stratum
+    iw1 iw2 iw3 iw4 iw5 iw6
+    iw7 iw8 iw9 iw10 iw11 iw12;
+
+  USEVARIABLES ARE
+    iw1 iw2 iw3 iw4 iw5 iw6
+    iw7 iw8 iw9 iw10 iw11 iw12;
+
+  CATEGORICAL ARE
+    iw1 iw2 iw3 iw4 iw5 iw6
+    iw7 iw8 iw9 iw10 iw11 iw12;
+
+  MISSING ARE ALL (999);
+
+  GROUPING IS country (1=Afghan 2=Algeria 3=Argentin 4=Banglade 5=Benin
+      6=Bolivia 7=Botswana 8=Brazil 9=BurkinaF 10=Cameroon
+      11=Chad 12=Chile 13=China 14=Colombia 15=Comoros
+      16=CongoBrz 17=CongoKin 18=DominRep 19=Egypt
+      20=ElSalvad 21=Ethiopia 22=Gabon 23=Gambia 24=Ghana
+      25=Greece 26=Guatemal 27=Guinea 28=Honduras 29=India
+      30=Indonesi 31=Iraq 32=Israel 33=IvoryCst 34=Jamaica
+      35=Kenya 36=Laos 37=Lebanon 38=Liberia 39=Libya
+      40=Madagasc 41=Malawi 42=Mali 43=Mauritan 44=Mauritiu
+      45=Morocco 46=Mozambiq 47=Myanmar 48=Namibia 49=Niger
+      50=Nigeria 51=Pakistan 52=Palestin 53=Panama 54=Peru
+      55=Philippi 56=Russia 57=Senegal 58=SierraLe 59=Somalia
+      60=SouthAfr 61=SriLanka 62=Tanzania 63=Togo 64=Tunisia
+      65=Uganda 66=Ukraine 67=US 68=Uruguay 69=Venezuel
+      70=Zambia 71=Zimbabwe);
+
+  WEIGHT IS weight;
+  STRATIFICATION IS stratum;
+
+ANALYSIS:
+  TYPE = COMPLEX;
+  ESTIMATOR = WLSMV;
+  PARAMETERIZATION = THETA;
+
+MODEL:
+  WI BY iw1* iw2 iw3 iw4 iw5 iw6
+        iw7 iw8 iw9 iw10 iw11 iw12;
+  WI@1;
+
+  MODEL Algeria:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Argentin:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Banglade:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Benin:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Bolivia:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Botswana:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Brazil:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL BurkinaF:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Cameroon:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Chad:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Chile:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL China:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Colombia:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Comoros:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL CongoBrz:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL CongoKin:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL DominRep:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Egypt:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL ElSalvad:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Ethiopia:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Gabon:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Gambia:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Ghana:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Greece:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Guatemal:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Guinea:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Honduras:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL India:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Indonesi:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Iraq:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Israel:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL IvoryCst:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Jamaica:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Kenya:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Laos:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Lebanon:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Liberia:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Libya:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Madagasc:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Malawi:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Mali:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Mauritan:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Mauritiu:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Morocco:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Mozambiq:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Myanmar:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Namibia:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Niger:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Nigeria:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Pakistan:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Palestin:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Panama:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Peru:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Philippi:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Russia:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Senegal:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL SierraLe:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Somalia:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL SouthAfr:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL SriLanka:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Tanzania:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Togo:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Tunisia:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Uganda:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Ukraine:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL US:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Uruguay:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Venezuel:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Zambia:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+  MODEL Zimbabwe:
+    WI BY iw1* iw2 iw3 iw4 iw5 iw6
+          iw7 iw8 iw9 iw10 iw11 iw12;
+    [iw1$1 iw1$2 iw1$3];
+    [iw2$1 iw2$2 iw2$3];
+    [iw3$1 iw3$2 iw3$3];
+    [iw4$1 iw4$2 iw4$3];
+    [iw5$1 iw5$2 iw5$3];
+    [iw6$1 iw6$2 iw6$3];
+    [iw7$1 iw7$2 iw7$3];
+    [iw8$1 iw8$2 iw8$3];
+    [iw9$1 iw9$2 iw9$3];
+    [iw10$1 iw10$2 iw10$3];
+    [iw11$1 iw11$2 iw11$3];
+    [iw12$1 iw12$2 iw12$3];
+    iw1-iw12@1;
+    WI@1;
+    [WI@0];
+
+OUTPUT:
+  STDYX;
+  MODINDICES;
+  TECH1;
+  TECH4;
+
+SAVEDATA:
+  DIFFTEST IS configural_imp_difftest.dat;

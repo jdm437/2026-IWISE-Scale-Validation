@@ -1,0 +1,66 @@
+! ----------------------------------------------------------------------------
+! Replication code (Mplus) for: "Validation of the Individual Water Insecurity
+! Experiences Scale in 76 countries to assess prevalence and disparities"
+! (Miller, Bose, Frongillo, & Young; not yet published).
+! See README.md at the repository root.
+!
+! Model : Alignment optimization, fixed model (the model reported in the paper).
+! Sample: observed-item (unimputed) sensitivity sample. 'cc' in file names
+!         is a legacy label for this sample.
+! Data  : iwise_cc_76.dat, written by Section 13 of stata/iwise_validation_master.do.
+!         Run this .inp from the folder containing the .dat file, or edit the
+!         DATA path below.
+! Order : run 01_Free first (diagnostic), then 02_Fixed. Country codes
+!         1-76 for KNOWNCLASS are defined in Section 13 of the Stata
+!         master.
+! ----------------------------------------------------------------------------
+
+TITLE:  IWISE 76-Country Alignment Method - Fixed Model (observed-item sample; sensitivity)
+        Approximate Measurement Invariance
+        (Asparouhov & Muthen, 2014)
+
+DATA:     FILE IS "iwise_cc_76.dat";
+
+VARIABLE:
+  NAMES ARE
+    country weight stratum
+    iw1 iw2 iw3 iw4 iw5 iw6
+    iw7 iw8 iw9 iw10 iw11 iw12;
+
+  USEVARIABLES ARE
+    iw1 iw2 iw3 iw4 iw5 iw6
+    iw7 iw8 iw9 iw10 iw11 iw12;
+
+  CATEGORICAL ARE
+    iw1 iw2 iw3 iw4 iw5 iw6
+    iw7 iw8 iw9 iw10 iw11 iw12;
+
+  MISSING ARE ALL (999);
+
+  CLASSES = c(76);
+
+  KNOWNCLASS = c(country);
+
+  WEIGHT IS weight;
+  STRATIFICATION IS stratum;
+
+ANALYSIS:
+  TYPE = COMPLEX MIXTURE;
+  ESTIMATOR = MLR;
+  ALIGNMENT = FIXED;
+  PROCESS = 8;   ! adjust to your machine's core count
+  ALGORITHM = INTEGRATION;
+
+MODEL:
+  %OVERALL%
+  WI BY iw1 iw2 iw3 iw4 iw5 iw6
+        iw7 iw8 iw9 iw10 iw11 iw12;
+
+OUTPUT:
+  ALIGN;
+  TECH1;
+  TECH8;
+  SVALUES;
+
+SAVEDATA:
+  RANKING = iwise_alignment_fixed_cc_ranking.dat;

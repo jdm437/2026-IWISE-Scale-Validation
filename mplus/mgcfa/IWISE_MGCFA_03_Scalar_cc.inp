@@ -1,0 +1,426 @@
+! ----------------------------------------------------------------------------
+! Replication code (Mplus) for: "Validation of the Individual Water Insecurity
+! Experiences Scale in 76 countries to assess prevalence and disparities"
+! (Miller, Bose, Frongillo, & Young; not yet published).
+! See README.md at the repository root.
+!
+! Model : MGCFA step 3 of 3 - scalar invariance (loadings and thresholds equal).
+! Sample: observed-item (unimputed) sensitivity sample. 'cc' in file names
+!         is a legacy label for this sample.
+! Data  : iwise_cc_71.dat, written by Section 12 of stata/iwise_validation_master.do.
+!         Run this .inp from the folder containing the .dat file, or edit the
+!         DATA path below.
+! Order : run 01_Configural, then 02_Metric, then 03_Scalar, all in the
+!         same folder. Each later step reads the DIFFTEST derivatives
+!         file saved by the step before it.
+! ----------------------------------------------------------------------------
+
+TITLE:  IWISE 71-Country MGCFA - Scalar Model (observed-item sample; sensitivity)
+        (Loadings and thresholds constrained equal)
+
+DATA:     FILE IS "iwise_cc_71.dat";
+
+VARIABLE:
+  NAMES ARE
+    country weight stratum
+    iw1 iw2 iw3 iw4 iw5 iw6
+    iw7 iw8 iw9 iw10 iw11 iw12;
+
+  USEVARIABLES ARE
+    iw1 iw2 iw3 iw4 iw5 iw6
+    iw7 iw8 iw9 iw10 iw11 iw12;
+
+  CATEGORICAL ARE
+    iw1 iw2 iw3 iw4 iw5 iw6
+    iw7 iw8 iw9 iw10 iw11 iw12;
+
+  MISSING ARE ALL (999);
+
+  GROUPING IS country (1=Afghan 2=Algeria 3=Argentin 4=Banglade 5=Benin
+      6=Bolivia 7=Botswana 8=Brazil 9=BurkinaF 10=Cameroon
+      11=Chad 12=Chile 13=China 14=Colombia 15=Comoros
+      16=CongoBrz 17=CongoKin 18=DominRep 19=Egypt
+      20=ElSalvad 21=Ethiopia 22=Gabon 23=Gambia 24=Ghana
+      25=Greece 26=Guatemal 27=Guinea 28=Honduras 29=India
+      30=Indonesi 31=Iraq 32=Israel 33=IvoryCst 34=Jamaica
+      35=Kenya 36=Laos 37=Lebanon 38=Liberia 39=Libya
+      40=Madagasc 41=Malawi 42=Mali 43=Mauritan 44=Mauritiu
+      45=Morocco 46=Mozambiq 47=Myanmar 48=Namibia 49=Niger
+      50=Nigeria 51=Pakistan 52=Palestin 53=Panama 54=Peru
+      55=Philippi 56=Russia 57=Senegal 58=SierraLe 59=Somalia
+      60=SouthAfr 61=SriLanka 62=Tanzania 63=Togo 64=Tunisia
+      65=Uganda 66=Ukraine 67=US 68=Uruguay 69=Venezuel
+      70=Zambia 71=Zimbabwe);
+
+  WEIGHT IS weight;
+  STRATIFICATION IS stratum;
+
+ANALYSIS:
+  TYPE = COMPLEX;
+  ESTIMATOR = WLSMV;
+  PARAMETERIZATION = THETA;
+  DIFFTEST = metric_cc_difftest.dat;
+
+MODEL:
+  WI BY iw1* iw2 iw3 iw4 iw5 iw6
+        iw7 iw8 iw9 iw10 iw11 iw12;
+  WI@1;
+
+  MODEL Algeria:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Argentin:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Banglade:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Benin:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Bolivia:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Botswana:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Brazil:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL BurkinaF:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Cameroon:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Chad:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Chile:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL China:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Colombia:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Comoros:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL CongoBrz:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL CongoKin:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL DominRep:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Egypt:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL ElSalvad:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Ethiopia:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Gabon:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Gambia:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Ghana:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Greece:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Guatemal:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Guinea:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Honduras:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL India:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Indonesi:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Iraq:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Israel:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL IvoryCst:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Jamaica:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Kenya:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Laos:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Lebanon:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Liberia:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Libya:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Madagasc:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Malawi:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Mali:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Mauritan:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Mauritiu:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Morocco:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Mozambiq:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Myanmar:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Namibia:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Niger:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Nigeria:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Pakistan:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Palestin:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Panama:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Peru:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Philippi:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Russia:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Senegal:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL SierraLe:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Somalia:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL SouthAfr:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL SriLanka:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Tanzania:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Togo:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Tunisia:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Uganda:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Ukraine:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL US:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Uruguay:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Venezuel:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Zambia:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+  MODEL Zimbabwe:
+    iw1-iw12;    ! free residual variances
+    WI;          ! free factor variance
+    [WI];        ! free factor mean
+
+OUTPUT:
+  STDYX;
+  MODINDICES;
+  TECH1;
+  TECH4;
+
+SAVEDATA:
+  DIFFTEST IS scalar_cc_difftest.dat;
