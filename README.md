@@ -80,5 +80,6 @@ Code is released under the [MIT License](LICENSE). The Gallup World Poll data ar
 
 ## Contact
 
-Repository and code: Joshua D. Miller, Department of Epidemiology and Environmental Health, University at Buffalo — jdm437@cornell.edu
+Repository and code: Joshua D. Miller, Department of Epidemiology and Environmental Health, University at Buffalo — jdm67@buffalo.edu
+
 Corresponding author for the paper: Sera L. Young — sera.young@northwestern.edu
