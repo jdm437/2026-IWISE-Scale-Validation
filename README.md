@@ -6,7 +6,7 @@ Stata and Mplus code for:
 
 The study evaluates the reliability, construct validity, and cross-country measurement equivalence of the 12-item Individual Water Insecurity Experiences (IWISE) Scale in 89,740 adults across 76 countries (Gallup World Poll, 2020, 2022, and 2025), and reports national prevalence estimates and within-country disparities in water insecurity.
 
-Archived release: *[Zenodo DOI to be added]*
+Archived release: https://doi.org/10.5281/zenodo.21479810
 
 ## What's in this repository
 
