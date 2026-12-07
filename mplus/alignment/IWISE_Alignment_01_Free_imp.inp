@@ -1,22 +1,37 @@
-! ----------------------------------------------------------------------------
-! Replication code (Mplus) for: "Validation of the Individual Water Insecurity
-! Experiences Scale in 76 countries to assess prevalence and disparities"
-! (Miller, Bose, Frongillo, & Young; not yet published).
-! See README.md at the repository root.
+! ============================================================================
+! IWISE_Alignment_01_Free_imp.inp
 !
-! Model : Alignment optimization, free model (diagnostic run).
-! Sample: item-imputed primary sample.
-! Data  : iwise_imp_76.dat, written by Section 13 of stata/iwise_validation_master.do.
-!         Run this .inp from the folder containing the .dat file, or edit the
-!         DATA path below.
-! Order : run 01_Free first (diagnostic), then 02_Fixed. Country codes
-!         1-76 for KNOWNCLASS are defined in Section 13 of the Stata
-!         master.
-! ----------------------------------------------------------------------------
+!  Purpose : Alignment of the 12 IWISE items across 76 countries, free model,
+!            in which the factor mean of every country is estimated. Mplus
+!            reports that this model may be poorly identified and suggests the
+!            fixed option, so the paper reports the fixed model (02_Fixed).
+!            Item-imputed sample (primary analysis).
+!  Method  : Alignment (Asparouhov & Muthen, 2014; reference in README.md)
+!            with robust maximum likelihood estimation (MLR), Gallup sampling
+!            weights, and strata. Countries are the known classes of a mixture
+!            model (TYPE = COMPLEX MIXTURE with KNOWNCLASS).
+!  Input   : iwise_imp_76.dat, written by Section 13 of
+!            stata/iwise_validation_master.do
+!  Output  : IWISE_Alignment_01_Free_imp.out
+!            iwise_alignment_free_imp_ranking.dat, the ranking of the country
+!            factor means
+!  To run  : Copy this file into the folder that holds the .dat file (the
+!            Mplus/ folder of the Stata results) and run it there. Set PROCESS
+!            to the number of processor cores to use. The free and fixed
+!            models do not depend on each other. Mplus should report 89740
+!            observations. It warns that 426 cases are missing on all
+!            variables and leaves them out. They are the respondents missing
+!            four or more items, who have no imputed items.
+!
+!  Paper   : "Validation of the Individual Water Insecurity Experiences Scale
+!            in 76 countries to assess prevalence and disparities" (Miller,
+!            Bose, Frongillo, & Young; not yet published). README.md has the
+!            full instructions.
+! ============================================================================
 
-TITLE:  IWISE 76-Country Alignment Method - Free Model (item-imputed sample; primary)
-        Approximate Measurement Invariance
-        (Asparouhov & Muthen, 2014)
+TITLE:  IWISE alignment, 76 countries: free model, item-imputed sample
+        All factor means estimated
+        Alignment method of Asparouhov & Muthen (2014)
 
 DATA:     FILE IS "iwise_imp_76.dat";
 
@@ -38,16 +53,96 @@ VARIABLE:
 
   CLASSES = c(76);
 
-  KNOWNCLASS = c(country);
+  ! Class k is country code k, assigned in Section 1.11 of the Stata
+  ! do-file. Listing the codes fixes the order of the classes, whatever
+  ! the row order of the data file.
+  KNOWNCLASS = c(country =
+     1  ! Afghanistan
+     2  ! Algeria
+     3  ! Argentina
+     4  ! Bangladesh
+     5  ! Benin
+     6  ! Bolivia
+     7  ! Botswana
+     8  ! Brazil
+     9  ! Burkina Faso
+    10  ! Cameroon
+    11  ! Chad
+    12  ! Chile
+    13  ! China
+    14  ! Colombia
+    15  ! Comoros
+    16  ! Republic of Congo
+    17  ! Democratic Republic of Congo
+    18  ! Dominican Republic
+    19  ! Arab Republic of Egypt
+    20  ! El Salvador
+    21  ! Ethiopia
+    22  ! Gabon
+    23  ! The Gambia
+    24  ! Ghana
+    25  ! Greece
+    26  ! Guatemala
+    27  ! Guinea
+    28  ! Honduras
+    29  ! India
+    30  ! Indonesia
+    31  ! Iraq
+    32  ! Israel
+    33  ! Cote d'Ivoire
+    34  ! Jamaica
+    35  ! Kenya
+    36  ! Lao PDR
+    37  ! Lebanon
+    38  ! Liberia
+    39  ! Libya
+    40  ! Madagascar
+    41  ! Malawi
+    42  ! Mali
+    43  ! Mauritania
+    44  ! Mauritius
+    45  ! Morocco
+    46  ! Mozambique
+    47  ! Myanmar
+    48  ! Namibia
+    49  ! Niger
+    50  ! Nigeria
+    51  ! Pakistan
+    52  ! Palestine
+    53  ! Panama
+    54  ! Peru
+    55  ! Philippines
+    56  ! Russian Federation
+    57  ! Senegal
+    58  ! Sierra Leone
+    59  ! Somalia
+    60  ! South Africa
+    61  ! Sri Lanka
+    62  ! Tanzania
+    63  ! Togo
+    64  ! Tunisia
+    65  ! Uganda
+    66  ! Ukraine
+    67  ! United States
+    68  ! Uruguay
+    69  ! Venezuela
+    70  ! Zambia
+    71  ! Zimbabwe
+    72  ! Australia
+    73  ! Cambodia
+    74  ! Canada
+    75  ! United Kingdom
+    76  ! Vietnam
+    );
 
-  WEIGHT IS weight;
-  STRATIFICATION IS stratum;
+  WEIGHT IS weight;           ! wgt_using in the Stata do-file
+  STRATIFICATION IS stratum;  ! Gallup sampling stratum
 
 ANALYSIS:
   TYPE = COMPLEX MIXTURE;
   ESTIMATOR = MLR;
-  ALIGNMENT = FREE;
-  PROCESS = 8;   ! adjust to your machine's core count
+  ALIGNMENT = FREE;       ! all factor means estimated
+  PROCESS = 8;            ! processor cores to use; set for your computer
   ALGORITHM = INTEGRATION;
 
 MODEL:

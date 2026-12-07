@@ -1,22 +1,37 @@
-! ----------------------------------------------------------------------------
-! Replication code (Mplus) for: "Validation of the Individual Water Insecurity
-! Experiences Scale in 76 countries to assess prevalence and disparities"
-! (Miller, Bose, Frongillo, & Young; not yet published).
-! See README.md at the repository root.
+! ============================================================================
+! IWISE_MGCFA_02_Metric_cc.inp
 !
-! Model : MGCFA step 2 of 3 - metric invariance (loadings equal; thresholds free).
-! Sample: observed-item (unimputed) sensitivity sample. 'cc' in file names
-!         is a legacy label for this sample.
-! Data  : iwise_cc_71.dat, written by Section 12 of stata/iwise_validation_master.do.
-!         Run this .inp from the folder containing the .dat file, or edit the
-!         DATA path below.
-! Order : run 01_Configural, then 02_Metric, then 03_Scalar, all in the
-!         same folder. Each later step reads the DIFFTEST derivatives
-!         file saved by the step before it.
-! ----------------------------------------------------------------------------
+!  Purpose : MGCFA of the 12 IWISE items in 71 countries, step 2 of 3: the
+!            metric model, with loadings equal across countries and thresholds
+!            free. Observed-item (unimputed) sample (sensitivity analysis;
+!            Table S5). The cc in the file name does not mean complete cases.
+!            Every respondent who answered at least one item is used.
+!  Method  : WLSMV estimation with theta parameterization, Gallup sampling
+!            weights, and strata (TYPE = COMPLEX). For identification,
+!            residual variances are fixed at 1 and factor means at 0 in every
+!            country; the factor variance is fixed at 1 in Afghanistan, the
+!            first group, and free elsewhere. DIFFTEST compares this model
+!            with the configural model.
+!  Input   : iwise_cc_71.dat, written by Section 12 of
+!            stata/iwise_validation_master.do
+!            configural_cc_difftest.dat, written by 01_Configural_cc
+!  Output  : IWISE_MGCFA_02_Metric_cc.out
+!            metric_cc_difftest.dat, read by 03_Scalar_cc
+!  To run  : Copy this file into the folder that holds the .dat file (the
+!            Mplus/ folder of the Stata results) and run it there. Run
+!            01_Configural, 02_Metric, and 03_Scalar in that order. Mplus
+!            should report a total sample size of 85119. It warns that 22
+!            cases are missing on all variables and leaves them out. They are
+!            the respondents who answered no items.
+!
+!  Paper   : "Validation of the Individual Water Insecurity Experiences Scale
+!            in 76 countries to assess prevalence and disparities" (Miller,
+!            Bose, Frongillo, & Young; not yet published). README.md has the
+!            full instructions.
+! ============================================================================
 
-TITLE:  IWISE 71-Country MGCFA - Metric Model (observed-item sample; sensitivity)
-        (Loadings constrained equal; thresholds free)
+TITLE:  IWISE MGCFA, 71 countries: metric model, observed-item sample
+        Loadings equal across countries; thresholds free
 
 DATA:     FILE IS "iwise_cc_71.dat";
 
@@ -36,6 +51,8 @@ VARIABLE:
 
   MISSING ARE ALL (999);
 
+  ! Country codes 1-71 are assigned in Section 1.11 of the Stata do-file.
+  ! The labels are country names shortened to at most eight characters.
   GROUPING IS country (1=Afghan 2=Algeria 3=Argentin 4=Banglade 5=Benin
       6=Bolivia 7=Botswana 8=Brazil 9=BurkinaF 10=Cameroon
       11=Chad 12=Chile 13=China 14=Colombia 15=Comoros
@@ -52,15 +69,20 @@ VARIABLE:
       65=Uganda 66=Ukraine 67=US 68=Uruguay 69=Venezuel
       70=Zambia 71=Zimbabwe);
 
-  WEIGHT IS weight;
-  STRATIFICATION IS stratum;
+  WEIGHT IS weight;           ! wgt_using in the Stata do-file
+  STRATIFICATION IS stratum;  ! Gallup sampling stratum
 
 ANALYSIS:
   TYPE = COMPLEX;
   ESTIMATOR = WLSMV;
   PARAMETERIZATION = THETA;
-  DIFFTEST = configural_cc_difftest.dat;
+  DIFFTEST = configural_cc_difftest.dat;   ! from 01_Configural
 
+! Loadings are equal across countries, the Mplus default, so they
+! appear only in the first statement. Each MODEL <country> block
+! frees the thresholds, fixes the residual variances at 1 and the
+! factor mean at 0, and frees the factor variance, which stays fixed
+! at 1 in Afghanistan, the first group.
 MODEL:
   WI BY iw1* iw2 iw3 iw4 iw5 iw6
         iw7 iw8 iw9 iw10 iw11 iw12;
